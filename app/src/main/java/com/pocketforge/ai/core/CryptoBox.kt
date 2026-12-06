@@ -99,8 +99,12 @@ object CryptoBox {
         file.parentFile?.mkdirs()
         val tmp = File(file.parentFile, "${file.name}.tmp")
         tmp.writeText(seal(plain))
-        if (file.exists()) file.delete()
-        tmp.renameTo(file)
+        // 同目录 rename 在 POSIX 上是原子替换：先写完临时文件再整体覆盖，
+        // 避免写一半崩溃把原配置 / 会话截成无法解密的残片。
+        if (!tmp.renameTo(file)) {
+            if (file.exists()) file.delete()
+            tmp.renameTo(file)
+        }
     }
 
     fun openFromFile(file: File): ByteArray = open(file.readText())

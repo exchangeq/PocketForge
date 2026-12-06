@@ -88,18 +88,20 @@ data class AppConfig(
     }
 
     companion object {
+        private fun clampInt(v: Int, min: Int, max: Int) = v.coerceIn(min, max)
+
         fun fromJson(raw: JSONObject): AppConfig = AppConfig(
             baseUrl = raw.optString("baseUrl", "https://api.openai.com/v1"),
             apiKey = raw.optString("apiKey", ""),
             model = raw.optString("model", "gpt-4o-mini"),
-            temperature = raw.optDouble("temperature", 0.4),
-            maxTokens = raw.optInt("maxTokens", 8192),
+            temperature = raw.optDouble("temperature", 0.4).coerceIn(0.0, 2.0),
+            maxTokens = clampInt(raw.optInt("maxTokens", 8192), 256, 32768),
             reasoningEffort = raw.optString("reasoningEffort", "medium"),
             stream = raw.optBoolean("stream", true),
             workspaceRoot = raw.optString("workspaceRoot", ""),
             skillsGate = raw.optBoolean("skillsGate", true),
             streamCipherKey = raw.optString("streamCipherKey", ""),
-            maxSteps = raw.optInt("maxSteps", 40),
+            maxSteps = clampInt(raw.optInt("maxSteps", 40), 1, 200),
             systemExtra = raw.optString("systemExtra", ""),
             skillRepoUrl = raw.optString(
                 "skillRepoUrl",
@@ -108,7 +110,7 @@ data class AppConfig(
             skillRepoToken = raw.optString("skillRepoToken", ""),
             allowShell = raw.optBoolean("allowShell", false),
             termuxHost = raw.optString("termuxHost", "127.0.0.1"),
-            termuxPort = raw.optInt("termuxPort", 8022),
+            termuxPort = clampInt(raw.optInt("termuxPort", 8022), 1, 65535),
             termuxUser = raw.optString("termuxUser", ""),
             termuxAuth = raw.optString("termuxAuth", "password"),
             termuxPassword = raw.optString("termuxPassword", ""),

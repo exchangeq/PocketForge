@@ -89,7 +89,14 @@ class AiClient {
                     val errorText = runCatching {
                         conn.errorStream?.bufferedReader()?.use { it.readText() }
                     }.getOrNull().orEmpty()
-                    onEvent(AiEvent.Failed("HTTP $code：${errorText.take(600).ifEmpty { "无响应体" }}"))
+                    val hint = when (code) {
+                        401, 403 -> "（Key 无效或无权限：核对 API Key、额度与模型访问权限）"
+                        404 -> "（地址或模型不存在：核对 Base URL 是否到 /v1、模型名是否正确）"
+                        429 -> "（限流：等 1–2 分钟再发，或换模型 / 调低 max_tokens）"
+                        500, 502, 503 -> "（上游服务异常：稍后重试）"
+                        else -> ""
+                    }
+                    onEvent(AiEvent.Failed("HTTP $code $hint：${errorText.take(600).ifEmpty { "无响应体" }}"))
                     return
                 }
 

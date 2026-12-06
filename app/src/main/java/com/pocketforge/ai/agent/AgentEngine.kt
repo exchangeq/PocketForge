@@ -1367,7 +1367,7 @@ class AgentEngine(context: Context, private val configRepo: ConfigRepository) {
                 val pending = sortedMapOf<Int, PendingCall>()
                 failure = null
 
-                // 看门狗：单轮最多 150s，超时直接掐断连接，避免 UI 永远停在「生成中」
+                // 看门狗：单轮最多 ROUND_TIMEOUT_MS，超时直接掐断连接，避免 UI 永远停在「生成中」
                 val timedOut = AtomicBoolean(false)
                 val watchdog = scope.launch {
                     delay(ROUND_TIMEOUT_MS)
@@ -1449,11 +1449,11 @@ class AgentEngine(context: Context, private val configRepo: ConfigRepository) {
             if (toolCalls.isEmpty() && content.isBlank()) {
                 val friendly = when {
                     failure == null -> "模型这轮没有返回任何内容。可以把目标拆小一点，或到设置里点「测试连接」看通道是否正常。"
-                    failure!!.contains("429") || failure!!.contains("TPM", true) ->
+                    failure?.contains("429") == true || failure?.contains("TPM", true) == true ->
                         "上游限流（429 Cluster TPM）：这条通道每分钟 token 额度用完了。等 1–2 分钟再发，或在设置里换模型 / 调低 max_tokens 与推理强度。"
-                    failure!!.contains("reasoning_effort", true) || failure!!.contains("reasoning", true) ->
+                    failure?.contains("reasoning_effort", true) == true || failure?.contains("reasoning", true) == true ->
                         "请求被上游拒绝：当前模型不接受这个推理强度参数。到设置把「推理强度」改成 关 / 低 / 高 后再试。"
-                    else -> failure
+                    else -> failure ?: "模型这轮没有返回任何内容。"
                 }
                 throw IllegalStateException(friendly)
             }
