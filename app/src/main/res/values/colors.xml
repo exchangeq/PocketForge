@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pf_window_background">#F5F7F9</color>
+    <color name="pf_surface">#FFFFFF</color>
+    <color name="pf_primary">#0E7C6B</color>
+    <color name="pf_on_surface">#121A21</color>
+</resources>

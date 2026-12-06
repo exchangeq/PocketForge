@@ -64,7 +64,7 @@ class Sandbox(
     fun resolveRead(raw: String): File {
         val target = canonical(File(raw.trim()))
         assertNotForbidden(target)
-        val allowed = readRoots().any { target.path.startsWith(it.path) }
+        val allowed = readRoots().any { isWithin(it, target) }
         require(allowed) { "拒绝访问：$raw 不在可读范围内" }
         require(target.exists()) { "路径不存在：$raw" }
         require(target.canRead()) { "没有读取权限：$raw（请检查“所有文件访问”授权）" }
@@ -124,10 +124,14 @@ class Sandbox(
         val ws = workspace()
         val target = canonical(File(raw.trim()))
         assertNotForbidden(target)
-        val allowed = target.path.startsWith(ws.path)
+        val allowed = isWithin(ws, target)
         require(allowed) { "越界拦截：只允许写入工作区 ${ws.path}，请求路径为 $raw" }
         return target
     }
+
+    /** 分隔符感知的包含判断：避免 `/ws-evil` 被当成 `/ws` 的子路径 */
+    private fun isWithin(root: File, target: File): Boolean =
+        target.path == root.path || target.path.startsWith(root.path.trimEnd('/') + "/")
 
     fun relative(file: File): String {
         val ws = workspace()

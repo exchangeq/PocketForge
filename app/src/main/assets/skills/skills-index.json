@@ -1,13 +1,13 @@
 {
-  "version": 12,
-  "updated": "2026-11-23",
-  "count": 56,
+  "version": 13,
+  "updated": "2026-12-06",
+  "count": 59,
   "skills": [
     {
       "name": "SKILLS.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/SKILLS.md",
-      "sha256": "b6f64096f1e0c1b2a0493dc3c887d5aced8856b4e572e529641325f3d8bd860f",
-      "bytes": 8505
+      "sha256": "2ce6b44ba74183de031837f620aa942c836efe19f2211c69525a53e1ff32c8d7",
+      "bytes": 8822
     },
     {
       "name": "accessibility-i18n.md",
@@ -30,8 +30,8 @@
     {
       "name": "api-protocol.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/api-protocol.md",
-      "sha256": "870cc66f5c4323aac18e43a660af80c08d09b8b5b85229f2c8e578ebfd03bd9f",
-      "bytes": 981
+      "sha256": "3e7a57c39cb458fe5d1e31073b966f34e0426b5daf51974471939fd25e7cdef4",
+      "bytes": 1024
     },
     {
       "name": "app-dev.md",
@@ -60,8 +60,8 @@
     {
       "name": "boundaries.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/boundaries.md",
-      "sha256": "b295dd03be39f289f90c52eb5707a09304702a1998445ab12c6d1c820e68644a",
-      "bytes": 2845
+      "sha256": "e7ada32c4abc839797f9adba1eaf828bd627fff55b42ba742d2a7cc70a816f72",
+      "bytes": 3420
     },
     {
       "name": "character-card.md",
@@ -72,8 +72,8 @@
     {
       "name": "cli-build-termux.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/cli-build-termux.md",
-      "sha256": "adcb134a30a68d6fa488d33d71f395541810d79600addc2d092704ae574be27a",
-      "bytes": 713
+      "sha256": "5622e1a66a5f153f81e84408059b1de5d82c56fa83d4cb788c8dfe3428abcdcd",
+      "bytes": 2240
     },
     {
       "name": "content-quality.md",
@@ -142,10 +142,16 @@
       "bytes": 3736
     },
     {
+      "name": "git-clone.md",
+      "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/git-clone.md",
+      "sha256": "a5af390af8dcb4130c7c6497bc015c2d515b1f4a50b0291f765d6a0800922c6d",
+      "bytes": 3783
+    },
+    {
       "name": "git-workflow.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/git-workflow.md",
-      "sha256": "27ee6ee572422508491e349abd27478ef091d9348a0015403e0271245140f255",
-      "bytes": 711
+      "sha256": "b9040b17663cf2f98448f6a088417304a28ee2d34312253540136f21024c6e03",
+      "bytes": 818
     },
     {
       "name": "image-generation.md",
@@ -192,8 +198,8 @@
     {
       "name": "network-stability.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/network-stability.md",
-      "sha256": "89ee4daf1ccbcfe71e142e2a6f63defe5f57bfa0c4a58f2a1bdfed2d3b2da401",
-      "bytes": 1843
+      "sha256": "9cdc14c08d70cdcb21ac1b11c6fe87ccf7602e910cac08758ce26f57f4eb6a39",
+      "bytes": 2751
     },
     {
       "name": "performance.md",
@@ -220,6 +226,12 @@
       "bytes": 664
     },
     {
+      "name": "project-files.md",
+      "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/project-files.md",
+      "sha256": "51a18ff1c3c75b720140f05108b67175595b66c7e9afa936c8ae3af5a1e93cd8",
+      "bytes": 3209
+    },
+    {
       "name": "project-progress.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/project-progress.md",
       "sha256": "ff367b114d6d7e87a6c54f173608e1c0a7c356b1e253d3494b559d6b1ff2f4c7",
@@ -234,8 +246,8 @@
     {
       "name": "qa-checklist.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/qa-checklist.md",
-      "sha256": "392c47923a8c110de57eb13b92ed0c7ce50524f5ceb87f1f4e9fb65c21e20464",
-      "bytes": 583
+      "sha256": "1389dbed16fb00872607e9a06a37683aae3d40af0fb31015b4525b39c0f4d6da",
+      "bytes": 606
     },
     {
       "name": "quality-output.md",
@@ -270,8 +282,8 @@
     {
       "name": "runtime-config.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/runtime-config.md",
-      "sha256": "92a7770b234057421f72d79f244deb5ba4e20bbd45997f45e4ff66100f826394",
-      "bytes": 4307
+      "sha256": "c7c1baed89abaf1d10723a0698d995fc6491f5998b6801be15c72218ce936fdc",
+      "bytes": 5106
     },
     {
       "name": "save-load.md",
@@ -304,10 +316,16 @@
       "bytes": 1243
     },
     {
+      "name": "system-modify.md",
+      "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/system-modify.md",
+      "sha256": "15de97ecc4ebe6944a1c07e560cd3a26d764e298b9f601962acf72fe73266751",
+      "bytes": 3989
+    },
+    {
       "name": "termux.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/termux.md",
-      "sha256": "a4ca0586409645edaf95da9dcf2a75205456ceeeabbc1f60c216d3168d9928d5",
-      "bytes": 3340
+      "sha256": "c24c2efb43131ecd2e56f659de6216f944eb7f80c5f09d3bd5acd83e1fae7bb4",
+      "bytes": 7655
     },
     {
       "name": "testing.md",
@@ -318,8 +336,8 @@
     {
       "name": "ui-design.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/ui-design.md",
-      "sha256": "4ef7c1b7776d6a9ea841313896a970538a63a9080466bb4037197edab15c69a6",
-      "bytes": 942
+      "sha256": "e3cd9343d2ada5c2a8237a66b1a198fbddfd09e5f891f86a5bfbebbff7fba1e2",
+      "bytes": 1352
     },
     {
       "name": "user-docs.md",

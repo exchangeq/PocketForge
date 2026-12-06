@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 全局固定浅色：浅色系统栏 + 深色图标，不跟随系统深色模式 -->
     <style name="Theme.PocketForge" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@android:color/white</item>
-        <item name="android:statusBarColor">#0B0F14</item>
-        <item name="android:navigationBarColor">#0B0F14</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/pf_window_background</item>
+        <item name="android:statusBarColor">@color/pf_surface</item>
+        <item name="android:navigationBarColor">@color/pf_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

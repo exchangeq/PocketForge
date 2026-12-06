@@ -48,9 +48,9 @@ SSE line → 去 "data:" 前缀 → 判断是否 PF1 帧
 
 ## 3. 传输安全
 
-- 默认强制 HTTPS（`network_security_config` 只放行 `localhost` / `10.0.2.2` 明文，方便接本机模型）。
+- 默认允许局域网明文 HTTP（方便连本机 / 局域网自建模型，如 `http://192.168.1.5:11434/v1`）；公网服务应使用 https。
 - `Authorization: Bearer <key>` 仅存内存与密文文件；日志不打印。
-- 不做证书固定（避免用户自建网关无法接入），但拒绝明文公网地址。
+- 不做证书固定（避免用户自建网关无法接入）。
 
 ## 4. 技能闸门（skillsGate）
 
@@ -64,16 +64,25 @@ SSE line → 去 "data:" 前缀 → 判断是否 PF1 帧
 | --- | --- | --- |
 | `skills_index` | 读总索引 | — |
 | `skill_read` | 读具体技能 | `name` |
+| `skill_install` | 从远端 .md 或 skills-index.json 注入技能到工作区 | `url`, `force` |
 | `fs_list` | 列目录 | `path`, `depth` |
 | `fs_read` | 读文件 | `path`, `maxBytes` |
 | `fs_write` | 写文件 | `path`, `content`, `append` |
 | `fs_mkdir` | 建目录 | `path` |
 | `fs_move` | 移动/改名 | `from`, `to` |
 | `fs_delete` | 删除（默认回收站） | `path`, `toTrash` |
-| `fs_search` | 全文搜索 | `query`, `path`, `maxHits` |
+| `fs_search` | 全文/文件名搜索 | `query`, `path`, `maxHits` |
 | `project_new` | 建项目骨架 | `name`, `type`, `engine` |
 | `plan_set` | 更新 UI 计划 | `items[]` |
 | `config_info` | 查看脱敏配置 | — |
+| `doc_lock` / `doc_unlock` / `doc_locks` | 文档锁定 / 解锁 / 查清单 | `path`, `sections`, `hard` |
+| `termux_status` | 检查 Termux SSH 连通与指纹 | — |
+| `termux_exec` | 在 Termux 执行命令（受红线拦截） | `command`, `timeoutSec` |
+| `update_check` / `update_install` | 检查 / 下载安装新版 | — |
+| `download_handoff` | 把更新链接交给 LM 下载器 | `url`, `filename` |
+| `image_generate`（别名 `image_gen`） | 生成图片 | `prompt`, `size`, `model` |
+
+> 写类工具（`fs_write`/`fs_mkdir`/`fs_move`/`fs_delete`/`project_new`/`termux_exec`/`image_gen`）在技能闸门开启时，未读完技能会被返回 `gate=skills_not_loaded`。
 
 ## 6. 接入自建网关的最小示例（服务端）
 

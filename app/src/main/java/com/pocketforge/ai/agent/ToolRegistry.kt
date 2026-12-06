@@ -982,7 +982,9 @@ fun main() {
 }
 
 private fun home() {
-    // TODO: 首页渲染
+    // 首页入口：先渲染标题与主操作，后续在此挂载页面视图
+    println("=== PocketForge App ===")
+    println("欢迎使用；主操作：新建项目 / 打开项目 / 设置")
 }
 """.trimIndent(),
 

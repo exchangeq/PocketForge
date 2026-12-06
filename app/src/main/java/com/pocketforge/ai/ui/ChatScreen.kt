@@ -809,11 +809,12 @@ private fun MessageRow(
     onLongPress: (MsgUi) -> Unit = {},
 ) {
     val isUser = message.role == "user"
+    val pf = MaterialThemePf.pfColors
     Column(Modifier.fillMaxWidth()) {
         if (isUser) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    color = pf.bubbleUser,
                     shape = RoundedCornerShape(16.dp, 16.dp, 4.dp, 16.dp),
                     modifier = Modifier
                         .fillMaxWidth(0.86f)
@@ -826,7 +827,7 @@ private fun MessageRow(
                         message.text,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        color = pf.onBubbleUser,
                     )
                 }
             }
@@ -967,9 +968,10 @@ private fun TypingDots() {
 @Composable
 private fun StepCard(index: Int, step: StepUi) {
     var expanded by remember(step.id) { mutableStateOf(false) }
+    val pf = MaterialThemePf.pfColors
     val statusColor = when (step.status) {
         StepStatus.RUNNING -> MaterialTheme.colorScheme.primary
-        StepStatus.OK -> Color(0xFF10B981)
+        StepStatus.OK -> pf.success
         StepStatus.FAILED -> MaterialTheme.colorScheme.error
     }
     val statusText = when (step.status) {

@@ -64,11 +64,14 @@
 | 无障碍 / 多语言 | `accessibility-i18n.md` | 对比度、文案资源 |
 | 文档锁定 | `docs-lock.md` | 锁清单 |
 | 项目结构 | `project-structure.md` | 目录规范 |
+| 项目内文件怎么读/写/改/删 | `project-files.md` | 项目内权限、归位、引用同步 |
+| 改造既有系统（改功能/换实现/调架构） | `system-modify.md` | 盘点、分层改动、回归、回滚 |
+| 克隆 / 引入外部仓库源码 | `git-clone.md` | vendor 归置、许可证、溯源 |
+| 版本管理 | `git-workflow.md` | 提交规范 |
 | 排期 | `roadmap-planning.md` | 里程碑 |
 | 验收 | `qa-checklist.md` | 检查项 |
 | 发版 | `release-checklist.md` + `android-build.md` | APK + 变更日志 |
 | Termux / 构建 | `termux.md` + `cli-build-termux.md` | SSH、gradle |
-| 版本管理 | `git-workflow.md` | 提交规范 |
 | 检查/安装新版 | `remote-update.md` | 版本对比、签名校验 |
 | 找文件/搜内容 | `file-search.md` | fs_search 用法 |
 | 想改 API / 加密 / 数据流 | `runtime-config.md` | 配置说明、协议对照 |
@@ -80,7 +83,7 @@
 
 ### 2.0 技能总量
 
-本工作区共 **47 份**技能（`skills-index.json` 里有清单与 sha256）。**按需读 1~3 份**，不要全读；读与当前任务无关的技能等于浪费时间与上下文。
+本工作区共 **59 份**技能（`skills-index.json` 里有清单与 sha256）。**按需读 1~3 份**，不要全读；读与当前任务无关的技能等于浪费时间与上下文。
 
 ### 2.2 长文本没有上限，但要分卷
 

@@ -28,8 +28,12 @@
 | 操作折叠 | 每条工具调用 = 一张可展开的步骤卡（执行中 / 完成 / 失败） |
 | 防越界 | 技能闸门 `skillsGate`：没读完技能，写操作直接返回 `gate=skills_not_loaded` |
 | 会话加密 | 聊天与工具轨迹加密落盘（`session.enc`） |
+| Termux 桥接 | SSH 连接池复用 + 心跳保活 + 退避自愈，兼容密码 / 私钥 / 键盘交互认证 |
+| 远程更新 | Release 版本对比 + 包名/签名校验，可交 LM 下载器分段下载 |
 
 ## 界面
+
+全局**固定浅色主题**（冷调近白背景 + 纯白卡片 + 墨绿主色，不跟随系统深色模式）：
 
 ```
 ┌────────────────────────────────────┐
@@ -74,11 +78,19 @@
 ## 工具接口（给模型的）
 
 ```
-skills_index | skill_read | fs_list | fs_read | fs_write | fs_mkdir
+skills_index | skill_read | skill_install | fs_list | fs_read | fs_write | fs_mkdir
 fs_move | fs_delete | fs_search | project_new | plan_set | config_info
+doc_lock | doc_unlock | doc_locks | termux_status | termux_exec
+update_check | update_install | download_handoff | image_generate
 ```
 
 完整说明见 `app/src/main/assets/skills/runtime-config.md`。
+
+## Termux 桥接（SSH）
+
+- App 不直接起本地 shell，只走 SSH 客户端（JSch）→ Termux sshd，默认 `127.0.0.1:8022`，也支持局域网 IP。
+- 认证兼容 `publickey` / `password` / `keyboard-interactive`；连接池复用 + 心跳保活 + 失败退避自愈，坏会话自动重建。
+- TOFU 主机指纹校验；破坏性命令在客户端侧拦截。准备步骤与排障矩阵见 `skills/termux.md`。
 
 ## 安全模型
 
@@ -128,7 +140,9 @@ app/src/main/assets/skills/   给 AI 的强制规范
 
 ## Roadmap
 
-- [ ] 工具调用支持并发与超时
+- [x] 工具调用超时与看门狗（单轮 300s，可取消）
+- [x] 图片素材生成与图库入库
+- [ ] 工具调用并发执行
 - [ ] 项目内 git 初始化与本地版本回滚
-- [ ] 图片/音频素材的生成与入库
+- [ ] 音频素材生成与入库
 - [ ] 多项目上下文隔离与切换
