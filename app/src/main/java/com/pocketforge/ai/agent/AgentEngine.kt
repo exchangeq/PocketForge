@@ -1407,7 +1407,12 @@ class AgentEngine(context: Context, private val configRepo: ConfigRepository) {
                         )
                     }
 
-                val transient = failure != null && (
+                val httpStatus = failure?.let {
+                    Regex("HTTP\\s*(\\d+)").find(it)?.groupValues?.get(1)?.toIntOrNull()
+                }
+                // 400 / 401 / 403 / 404 / 422 是请求本身或凭证问题，重试不会自愈，直接抛给用户
+                val permanentHttp = httpStatus != null && httpStatus in setOf(400, 401, 403, 404, 422)
+                val transient = !permanentHttp && failure != null && (
                     failure.contains("429") ||
                         failure.contains("rate limit", true) ||
                         failure.contains("TPM", true) ||
@@ -1446,6 +1451,8 @@ class AgentEngine(context: Context, private val configRepo: ConfigRepository) {
                     failure == null -> "模型这轮没有返回任何内容。可以把目标拆小一点，或到设置里点「测试连接」看通道是否正常。"
                     failure!!.contains("429") || failure!!.contains("TPM", true) ->
                         "上游限流（429 Cluster TPM）：这条通道每分钟 token 额度用完了。等 1–2 分钟再发，或在设置里换模型 / 调低 max_tokens 与推理强度。"
+                    failure!!.contains("reasoning_effort", true) || failure!!.contains("reasoning", true) ->
+                        "请求被上游拒绝：当前模型不接受这个推理强度参数。到设置把「推理强度」改成 关 / 低 / 高 后再试。"
                     else -> failure
                 }
                 throw IllegalStateException(friendly)

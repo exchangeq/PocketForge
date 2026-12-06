@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "updated": "2026-12-06",
   "count": 59,
   "skills": [
@@ -30,8 +30,8 @@
     {
       "name": "api-protocol.md",
       "url": "https://raw.githubusercontent.com/exchangeq/PocketForge/main/app/src/main/assets/skills/api-protocol.md",
-      "sha256": "3e7a57c39cb458fe5d1e31073b966f34e0426b5daf51974471939fd25e7cdef4",
-      "bytes": 1024
+      "sha256": "d38b7cec0243cb9548752ad75c04bab70e8f78f75ec5c713fc0f06cd566f417f",
+      "bytes": 1138
     },
     {
       "name": "app-dev.md",

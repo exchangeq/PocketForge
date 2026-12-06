@@ -48,9 +48,7 @@ class AiClient {
             put("temperature", config.temperature)
             put("stream", config.stream)
             put("max_tokens", config.maxTokens)
-            if (config.reasoningEffort != "off") {
-                put("reasoning_effort", if (config.reasoningEffort == "max") "high" else config.reasoningEffort)
-            }
+            wireEffort(config.reasoningEffort)?.let { put("reasoning_effort", it) }
             if (tools != null && tools.length() > 0) {
                 put("tools", tools)
                 put("tool_choice", "auto")
@@ -170,6 +168,17 @@ class AiClient {
         } finally {
             runCatching { connection?.disconnect() }
         }
+    }
+
+    /**
+     * 推理强度归一化：只把严格网关普遍接受的枚举下发；
+     * `off` / `medium` / 空值不下发该参数，交由上游用默认值，避免严格网关按枚举直接 400。
+     * `max` / `minimal` 映射到安全取值。
+     */
+    private fun wireEffort(raw: String): String? = when (raw.trim().lowercase()) {
+        "low", "minimal", "minimum" -> "low"
+        "high", "max", "maximum" -> "high"
+        else -> null
     }
 
     private fun parseComplete(text: String, onEvent: (AiEvent) -> Unit) {

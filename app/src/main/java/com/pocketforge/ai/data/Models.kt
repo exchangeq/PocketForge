@@ -9,7 +9,7 @@ data class AppConfig(
     val model: String = "gpt-4o-mini",
     val temperature: Double = 0.4,
     val maxTokens: Int = 8192,
-    // 推理强度：off / low / medium / high / max，透传给支持 reasoning_effort 的上游
+    // 推理强度：off / low / medium / high / max；仅 low/high 映射后透传 reasoning_effort，其余不下发
     val reasoningEffort: String = "medium",
     val stream: Boolean = true,
     val workspaceRoot: String = "",

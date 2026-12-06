@@ -293,7 +293,7 @@ fun SettingsScreen(
                 fontWeight = FontWeight.Medium,
             )
             Text(
-                "高: 先列方案再动手、写完自检两次；关: 直接给结论。透传 reasoning_effort，上游不支持会自动忽略。",
+                "低 / 高 会透传 reasoning_effort；关、中不下发该参数，跟随上游默认。部分模型只认低/高，报 reasoning_effort 错误就调到关或低。",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 lineHeight = 15.sp,

@@ -14,8 +14,8 @@ android {
         applicationId = "com.pocketforge.ai"
         minSdk = 26
         targetSdk = 34
-        versionCode = 25
-        versionName = "1.20.0"
+        versionCode = 26
+        versionName = "1.20.1"
         vectorDrawables { useSupportLibrary = true }
     }
 

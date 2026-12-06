@@ -4,7 +4,7 @@
 
 - 端点：`{baseUrl}/chat/completions`，baseUrl 通常到 `/v1`。
 - 请求：`model`、`messages`、`temperature`、`max_tokens`、`stream`、`tools`。
-- 推理强度：`reasoning_effort`（low/medium/high），部分上游支持。
+- 推理强度：`reasoning_effort` 仅在选低 / 高时下发（`max`→`high`）；关 / 中不下发，跟随上游默认。部分模型只认 `low`/`high`，传 `medium` 可能直接 400。
 - 流式：`data: {...}` 逐行，`[DONE]` 结束；每行自行解析，容忍空行。
 
 ## 工具调用
