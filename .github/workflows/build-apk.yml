@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -66,6 +66,7 @@ jobs:
           find app/build/outputs/apk -name "*.apk" -print
           cp app/build/outputs/apk/debug/app-debug.apk out/PocketForge-debug.apk
           cp app/build/outputs/apk/release/app-release.apk out/PocketForge-release.apk
+          cp app/build/outputs/apk/release/app-release.apk out/PocketForge-1.20.2-release.apk
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
@@ -74,3 +75,18 @@ jobs:
           path: out/*.apk
           retention-days: 30
           if-no-files-found: error
+
+      - name: Publish Release v1.20.2
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.20.2
+          name: PocketForge 1.20.2
+          files: out/PocketForge-1.20.2-release.apk
+          body: |
+            ## v1.20.2 · Termux / SSH 稳定性加固
+
+            - 移除套接字空闲读超时：长命令静默期不再被 socket timeout 中途掐断，命令超时只由通道截止时间控制。
+            - 连接复用前先 keepalive 探活，再开一条 `echo pf-alive` 轻量通道做真实探测，半开连接直接丢弃重建。
+            - 认证被拒、指纹不符、私钥解析失败等确定性错误立即返回明确提示，不再盲目重试；瞬时网络错误按退避自动重连。
+            - 补全「连接被中途中止 / 连接被重置 / 会话失效」三类错误分型与处理建议。
