@@ -55,7 +55,7 @@ data class PfColors(
     val onSuccess: Color = Color(0xFFFFFFFF),
     val successContainer: Color = Color(0xFFD9F5EA),
     val warning: Color = Color(0xFFD97706),
-    onWarning: Color = Color(0xFFFFFFFF),
+    val onWarning: Color = Color(0xFFFFFFFF),
     val warningContainer: Color = Color(0xFFFBEEDD),
     val bubbleUser: Color = Color(0xFFD8F3EC),
     val onBubbleUser: Color = Color(0xFF04322C),
