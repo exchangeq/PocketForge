@@ -1,5 +1,11 @@
 # 更新日志
 
+## v1.20.2
+
+- **Termux / SSH 稳定性加固**：移除套接字空闲读超时，长命令静默期不再被 socket timeout 中途掐断；连接复用前在 keepalive 探活之外，再开一条 `echo pf-alive` 轻量通道做真实探测，半开连接直接丢弃重建。
+- **重试策略收敛**：认证被拒、指纹不匹配、私钥解析失败等确定性错误立即返回明确提示，不再盲目重试；瞬时网络错误仍按退避自动重连，坏会话不污染缓存连接。
+- **错误分型补全**：新增「连接被中途中止（Software caused connection abort）」「连接被重置（connection reset / broken pipe）」「会话失效（session down / lost connection）」三类提示与对应处理建议；技能文档错误矩阵同步更新。
+
 ## v1.20.1
 
 - 修复部分模型（如 DeepSeek V4.1）因 `reasoning_effort=medium` 被 400 拒绝：仅低 / 高映射后下发，关 / 中不下发该参数，跟随上游默认。

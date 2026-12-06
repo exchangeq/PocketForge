@@ -135,6 +135,9 @@ App 侧：认证方式选「私钥」，把 `~/.ssh/id_ed25519` 全文（含 `--
 | 指纹不匹配 | 重装过 Termux，或中间人风险 | 先停手排查；确认重装过才在设置点「信任新指纹」 |
 | 执行超时 | 命令挂住（`top`、交互 `vim`、长构建） | 换非交互命令；加 `-y`；调大 `timeoutSec`；长任务分步跑 |
 | 连上又断 | 后台被清理、WiFi 切流量、心跳失效 | 给 Termux 电池白名单；保持网络；客户端会自动重连一次 |
+| 连接被中途中止（Software caused connection abort / ECONNABORTED） | Termux 被后台清理、网络切换、sshd 重启，或握手/认证途中被对端断开 | 先重连；反复出现给 Termux 电池白名单、保活网络，必要时 Termux 内重启 `sshd`；核对用户名/密码/私钥 |
+| 连接被重置（Connection reset / broken pipe / reset by peer） | 网络抖动、NAT 老化或 sshd 断开 | 客户端自动重建会话；持续失败重启 Termux sshd，检查网络是否稳定 |
+| 会话失效（channel not opened / session down / lost connection） | 复用了半开连接 | 客户端已丢弃坏会话重建；若仍报错，重启 Termux sshd 后再测 |
 
 排障顺序：
 
