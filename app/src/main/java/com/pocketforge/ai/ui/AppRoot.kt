@@ -142,13 +142,13 @@ fun AppRoot() {
         if (KeepAliveService.isEnabled(context)) runCatching { KeepAliveService.start(context) }
         withContext(Dispatchers.IO) {
             runCatching { updateTag = engine.updateAvailable() }
+            projects = engine.projectNames()
+            skills = engine.skillStatus()
+            forced = engine.forceInjected()
+            locks = engine.lockedDocs()
+            gallery = engine.gallery()
+            persona = engine.persona()
         }
-        projects = engine.projectNames()
-        skills = engine.skillStatus()
-        forced = engine.forceInjected()
-        locks = engine.lockedDocs()
-        gallery = engine.gallery()
-        persona = engine.persona()
         if (openTabs.isEmpty()) openTabs = readTabs(prefs, engine.currentSessionKey(), engine.currentSessionTitle())
         while (true) {
             val now = engine.hasAllFilesAccess()

@@ -23,7 +23,7 @@ object CrashLogger {
     fun write(tag: String, text: String) {
         runCatching {
             val d = dir ?: return
-            val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+            val stamp = SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(Date())
             File(d, "$tag-$stamp.txt").writeText(text)
             // 只留最近 20 份，别把存储吃满
             d.listFiles()?.sortedByDescending { it.lastModified() }?.drop(20)?.forEach { it.delete() }
