@@ -153,6 +153,7 @@ class ImageClient {
         val raw = (if (code in 200..299) conn.inputStream else conn.errorStream)?.use { it.readBytes() }
             ?.toString(Charsets.UTF_8).orEmpty()
         if (code !in 200..299) throw IllegalStateException("生图失败 HTTP $code：" + raw.take(200))
+        runCatching { conn.disconnect() }
 
         val json = JSONObject(raw)
         val data = json.optJSONArray("data") ?: throw IllegalStateException("返回里没有 data 字段")

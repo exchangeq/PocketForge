@@ -575,17 +575,17 @@ fun ChatScreen(
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         TextButton(
-                onClick = {
-                    val text = onRewind()
-                    if (text.isNotBlank()) input = text
-                },
-                enabled = state.messages.isNotEmpty() && !state.busy,
-                contentPadding = PaddingValues(horizontal = 6.dp),
-            ) { Text("撤回", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            TextButton(onClick = { showImageDialog = true }, enabled = !state.busy) {
-                Text("画图", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
-            }
-            TextButton(onClick = onExport, enabled = state.messages.isNotEmpty()) {
+                            onClick = {
+                                val text = onRewind()
+                                if (text.isNotBlank()) input = text
+                            },
+                            enabled = state.messages.isNotEmpty() && !state.busy,
+                            contentPadding = PaddingValues(horizontal = 6.dp),
+                        ) { Text("撤回", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        TextButton(onClick = { showImageDialog = true }, enabled = !state.busy) {
+                            Text("画图", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                        }
+                        TextButton(onClick = onExport, enabled = state.messages.isNotEmpty()) {
                             Text("导出", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
                         }
                         TextButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/x-ndjson", "*/*")) }) {
@@ -651,10 +651,7 @@ fun ChatScreen(
                         if (p.isNotEmpty()) {
                             showImageDialog = false
                             scope.launch {
-                                val msg = onGenerateImage(p, imageSize)
-                                if (msg.startsWith("生图失败") || msg.startsWith("还没配置")) {
-                                    input = input
-                                }
+                                onGenerateImage(p, imageSize)
                             }
                             imagePrompt = ""
                         }
@@ -678,9 +675,8 @@ fun ChatScreen(
                 },
                 confirmButton = {
                     TextButton(onClick = {
-                        val msg = onEditMessage(target.id, editText)
+                        onEditMessage(target.id, editText)
                         editing = null
-                        if (msg != "已修改") input = input
                     }) { Text("保存") }
                 },
                 dismissButton = { TextButton(onClick = { editing = null }) { Text("取消") } },

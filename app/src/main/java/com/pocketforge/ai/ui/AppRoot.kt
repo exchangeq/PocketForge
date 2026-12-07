@@ -151,8 +151,9 @@ fun AppRoot() {
         persona = engine.persona()
         if (openTabs.isEmpty()) openTabs = readTabs(prefs, engine.currentSessionKey(), engine.currentSessionTitle())
         while (true) {
-            hasStorage = engine.hasAllFilesAccess()
-            delay(1200)
+            val now = engine.hasAllFilesAccess()
+            if (now != hasStorage) hasStorage = now
+            delay(5000)
         }
     }
 

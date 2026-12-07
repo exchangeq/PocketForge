@@ -514,6 +514,8 @@ class AgentEngine(context: Context, private val configRepo: ConfigRepository) {
     fun switchSession(key: String): Boolean {
         if (key == sessionKey) return true
         job?.cancel()
+        client.cancel()
+        stopRequested = false
         sessionStore.save(sessionKey, history)
         history.clear()
         readSkills.clear()
@@ -530,6 +532,9 @@ class AgentEngine(context: Context, private val configRepo: ConfigRepository) {
 
     /** 新建一个会话页；key 为空则生成临时 key */
     fun newSession(title: String, key: String = "chat-" + System.currentTimeMillis()): String {
+        job?.cancel()
+        client.cancel()
+        stopRequested = false
         sessionStore.save(sessionKey, history)
         sessionKey = key
         history.clear()
